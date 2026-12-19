@@ -23,10 +23,10 @@ curl -s http://127.0.0.1:6969/v3/client_info
 
 ### Switching backends
 
-`--backend <android|macos|windows>` (or `ANISETTE_BACKEND`) sets the container's default backend (`android` by default). You can also override the backend per HTTP/WebSocket request using the `?backend=android|macos|windows` query parameter on a single running container:
+`--backend <android|macos|windows>` (or `ANISETTE_BACKEND`) sets the container's default backend (`macos` by default). You can also override the backend per HTTP/WebSocket request using the `?backend=android|macos|windows` query parameter on a single running container:
 
 ```sh
-# Use the container's default backend (android)
+# Use the container's default backend (macos)
 curl -s http://127.0.0.1:6969/
 
 # Request macOS or Windows headers on the fly via query parameter

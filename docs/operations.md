@@ -32,7 +32,7 @@ For macOS ADI, pass `--backend macos --binary ./assets/local/CoreADI-26.x86_64`;
 
 | Setting | CLI / environment | Local default | Docker default |
 | --- | --- | --- | --- |
-| Backend | `--backend` / `ANISETTE_BACKEND` | `android` | `android` |
+| Backend | `--backend` / `ANISETTE_BACKEND` | `macos` | `macos` |
 | Listener | `--listen` / `ANISETTE_LISTEN` | `127.0.0.1:6969` | `0.0.0.0:6969` |
 | State directory | `--state-dir` / `ANISETTE_STATE_DIR` | `data` | `/data` |
 | V3-only mode | `--v3-only[=<bool>]` / `ANISETTE_V3_ONLY` | `false` | `false` |
@@ -57,7 +57,7 @@ Each variable is optional. The server reads these values once, before opening ba
 | `ANISETTE_ANDROID_V3_ROUTING` | Android V3 fallback | `17106176` (`0x01050500`) | Positive decimal u64 |
 | `ANISETTE_MACOS_CLIENT_INFO` | macOS client info | `<MacBookPro16,2> <Mac OS X;26.7.1;25G241> <com.apple.AuthKit/1 (com.apple.akd/1.0)>` | 512 bytes |
 | `ANISETTE_MACOS_USER_AGENT` | macOS user agent | `akd/1.0 CFNetwork/3860.100.1 Darwin/25.0.0` | 512 bytes |
-| `ANISETTE_MACOS_V3_ROUTING` | Experimental macOS V3 fallback | `50660608` (`0x03050500`) | Positive decimal u64 |
+| `ANISETTE_MACOS_V3_ROUTING` | Experimental macOS V3 fallback | `67437824` (`0x04050500`) | Positive decimal u64 |
 | `ANISETTE_WINDOWS_CLIENT_INFO` | Windows client info | `<PC> <Windows;6.2(0,0);9200> <com.apple.AuthKit/1 (com.apple.iTunes/12.12.4.1)>` | 512 bytes |
 | `ANISETTE_WINDOWS_USER_AGENT` | Windows user agent | `akd/1.0 CFNetwork/808.1.4` | 512 bytes |
 | `ANISETTE_WINDOWS_V3_ROUTING` | Windows V3 fallback | `84215040` (`0x05050500`) | Positive decimal u64 |
@@ -92,7 +92,7 @@ services:
     volumes: ["device:/data"]
     environment:
       ANISETTE_BACKEND: "macos"
-      ANISETTE_MACOS_V3_ROUTING: "50660608"
+      ANISETTE_MACOS_V3_ROUTING: "67437824"
       ANISETTE_LOCALE: "fr_FR"
 volumes:
   device:

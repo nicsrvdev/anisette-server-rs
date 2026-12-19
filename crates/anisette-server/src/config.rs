@@ -121,7 +121,7 @@ impl RuntimeConfig {
         Ok(Self {
             // Standard V3 clients omit Apple's routing. The macOS value can vary by session.
             android: backend_config(Backend::Android, "17106176")?,
-            macos: backend_config(Backend::Macos, "50660608")?,
+            macos: backend_config(Backend::Macos, "67437824")?,
             windows: backend_config(Backend::Windows, "84215040")?,
             serial_override: optional_header("ANISETTE_SERIAL_NUMBER", MAX_SERIAL_BYTES)?,
             timezone: header("ANISETTE_TIMEZONE", "UTC")?,
@@ -161,7 +161,7 @@ mod tests {
         assert_eq!(macos.binary_path(), Path::new("/assets/CoreADI-26.x86_64"));
         assert_eq!(windows.binary_path(), Path::new("/assets/CoreADI.dll"));
         assert_eq!(android.v3_fallback.get(), 17_106_176);
-        assert_eq!(macos.v3_fallback.get(), 50_660_608);
+        assert_eq!(macos.v3_fallback.get(), 67_437_824);
         assert_eq!(windows.v3_fallback.get(), 84_215_040);
         assert_eq!(android.profile().client_info, adi_android::CLIENT_INFO);
         assert!(
@@ -197,7 +197,7 @@ mod tests {
         assert_eq!(android.profile().user_agent, adi_android::USER_AGENT);
         assert_eq!(android.v3_fallback.get(), 1);
         assert_eq!(macos.binary_path(), Path::new("/assets/CoreADI-26.x86_64"));
-        assert_eq!(macos.v3_fallback.get(), 50_660_608);
+        assert_eq!(macos.v3_fallback.get(), 67_437_824);
         assert_eq!(
             macos.profile().user_agent,
             adi_macos::provisioning::USER_AGENT

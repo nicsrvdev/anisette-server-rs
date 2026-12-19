@@ -5,7 +5,7 @@
 | Backend | Pinned guest binary | V1 (`GET /`) | V3 provisioning (`WS /v3/provisioning_session`) | `adi_pb` format |
 | --- | --- | --- | --- | --- |
 | `android` | Apple Music 4.9.6.1447 (`arm64-v8a` ELF) | Supported (saves Apple routing) | Standard V3 supported (compiled fallback `17106176`) | Raw `adi.pb` bytes |
-| `macos` | macOS 26.7.1 (`25G241`) `x86_64` `adid` | Supported (saves Apple routing) | Accepts Apple routing or the experimental fallback `50660608` | `macos-adid` JSON envelope |
+| `macos` | macOS 26.7.1 (`25G241`) `x86_64` `adid` | Supported (saves Apple routing) | Accepts Apple routing or the experimental fallback `67437824` | `macos-adid` JSON envelope |
 | `windows` | iTunes 12.13.12.3, `CoreADI.dll` 4.17.0.0 (`x86_64` PE) | Supported (saves Apple routing) | Standard V3 supported (compiled fallback `84215040`) | `windows-coreadi` JSON envelope |
 
 State snapshots (`adi_pb` and `identity.json`) are backend-specific and cannot be shared across backends. Loaders verify exact SHA-256 hashes from [assets/manifests](../assets/manifests/README.md) before parsing.

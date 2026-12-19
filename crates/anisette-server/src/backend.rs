@@ -359,7 +359,9 @@ fn resolve_routing(
         Some(0) => Err("invalid client routing"),
         Some(value) => Ok(value),
         None => {
-            let native = native_routing().map_err(|_| "native routing lookup failed")?;
+            // Standard V3 clients do not forward RINFO; a native lookup
+            // failure must not fail provisioning when a fallback exists.
+            let native = native_routing().unwrap_or(0);
             Ok(NonZeroU64::new(native).unwrap_or(fallback).get())
         }
     }
@@ -534,7 +536,7 @@ mod tests {
         let defaults = RuntimeConfig::from_pairs([]).unwrap();
         assert_eq!(
             resolve_routing(None, defaults.backend(Backend::Macos).v3_fallback, || Ok(0)),
-            Ok(50_660_608)
+            Ok(67_437_824)
         );
         let config = RuntimeConfig::from_pairs([("ANISETTE_MACOS_V3_ROUTING", "17")]).unwrap();
         let fallback = config.backend(Backend::Macos).v3_fallback;
@@ -545,7 +547,7 @@ mod tests {
         assert!(resolve_routing(Some(0), fallback, || Ok(42)).is_err());
         assert_eq!(resolve_routing(None, fallback, || Ok(42)), Ok(42));
         assert_eq!(resolve_routing(None, fallback, || Ok(0)), Ok(17));
-        assert!(resolve_routing(None, fallback, || Err("ADI failed".into())).is_err());
+        assert_eq!(resolve_routing(None, fallback, || Err("ADI failed".into())), Ok(17));
     }
 
     #[tokio::test]

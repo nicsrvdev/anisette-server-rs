@@ -176,11 +176,25 @@ impl Identifier {
         self.0.into_bytes()
     }
 
-    /// Decodes an identifier from its standard Base64 representation.
+    /// Decodes an identifier from standard Base64, 32-char hex, or hyphenated UUID.
+    /// Standard V3 clients send Base64; some clients (older LiveStore) send hex.
+    /// The three forms are unambiguous by length and charset.
     ///
     /// # Errors
-    /// Returns an error unless standard Base64 decodes to exactly 16 bytes.
+    /// Returns an error unless the input decodes to exactly 16 bytes.
     pub fn decode(encoded: &str) -> Result<Self, InputError> {
+        if encoded.len() == 32 && encoded.bytes().all(|b| b.is_ascii_hexdigit()) {
+            let mut bytes = [0; 16];
+            for (i, pair) in encoded.as_bytes().chunks(2).enumerate() {
+                let hi = (pair[0] as char).to_digit(16).ok_or(InputError::InvalidIdentifier)?;
+                let lo = (pair[1] as char).to_digit(16).ok_or(InputError::InvalidIdentifier)?;
+                bytes[i] = ((hi << 4) | lo) as u8;
+            }
+            return Ok(Self::from_bytes(bytes));
+        }
+        if encoded.len() == 36 {
+            return Self::from_uuid(encoded);
+        }
         let mut bytes = [0; 16];
         match STANDARD.decode_slice(encoded, &mut bytes) {
             Ok(16) => Ok(Self::from_bytes(bytes)),

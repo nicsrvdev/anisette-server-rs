@@ -127,7 +127,7 @@ pub(super) fn windows_assets() -> Arc<backend::Assets> {
 #[test]
 #[ignore = "requires ANISETTE_MACOS_BINARY, Apple network access and permitted Unicorn JIT"]
 fn live_macos_http_restart_and_standard_v3() {
-    run_live(&macos_assets(), "50660608");
+    run_live(&macos_assets(), "67437824");
 }
 
 #[test]
